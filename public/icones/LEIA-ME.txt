@@ -1,0 +1,11 @@
+Coloque aqui os ícones dos programas em PNG (fundo transparente, de preferência quadrado, 256x256 ou maior).
+Os nomes precisam ser exatamente:
+
+- lukclips.png
+- driveboy.png
+- lukrecovery.png
+- game-launcher.png
+- mukiofertas.png
+
+Se um arquivo estiver faltando, o site mostra a letra inicial do programa no lugar.
+Tem só o .ico? Converta para PNG em um site como convertio.co ou icoconvert.com.

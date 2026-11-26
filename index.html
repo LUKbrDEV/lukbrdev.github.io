@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LukDev Programas</title>
+  <meta name="description" content="Programas para Windows feitos pelo LukDev: otimização, recuperação de dados, jogos e vídeo.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="LukDev, início">
+      <span class="marca-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LukDev
+    </a>
+    <nav class="menu">
+      <a href="#programas">Programas</a>
+      <a href="#sites">Sites</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main id="pagina-inicial">
+    <section class="faixa hero" id="inicio">
+      <div class="conteudo">
+        <h1>Software rápido, bonito e direto ao ponto.</h1>
+        <p class="lead">Otimização do Windows, recuperação de arquivos, jogos e produção de vídeo. Ferramentas leves, com interface moderna, para quem quer resultado sem complicação.</p>
+        <div class="acoes">
+          <a class="btn btn-destaque" href="#programas">Ver programas</a>
+          <a class="btn" id="hero-github" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa" id="programas">
+      <div class="conteudo">
+        <div class="secao-topo">
+          <h2>Programas</h2>
+          <div class="filtros">
+            <div class="abas" role="tablist">
+              <button class="aba ativa" data-filtro="todos">Todos</button>
+              <button class="aba" data-filtro="gratis">Grátis</button>
+              <button class="aba" data-filtro="assinatura">Assinatura</button>
+            </div>
+            <input id="busca" type="search" placeholder="Buscar programa" aria-label="Buscar programa">
+          </div>
+        </div>
+        <ul id="lista" class="lista"></ul>
+        <p id="vazio" class="vazio" hidden>Nenhum programa encontrado.</p>
+      </div>
+    </section>
+
+    <section class="faixa" id="sites">
+      <div class="conteudo">
+        <div class="secao-topo">
+          <h2>Sites que desenvolvi</h2>
+        </div>
+        <div id="lista-sites" class="grade-sites"></div>
+      </div>
+    </section>
+
+    <section class="faixa" id="sobre">
+      <div class="conteudo">
+        <div class="cartao sobre">
+          <h2>Sobre</h2>
+          <p>Sou o LukDev, engenheiro de software. Desenvolvo programas para Windows com foco em desempenho, interface limpa e facilidade de uso: ferramentas que deixam o PC mais rápido, recuperam arquivos perdidos, organizam jogos e automatizam a produção de vídeos.</p>
+          <a class="btn" id="sobre-github" href="#" target="_blank" rel="noopener">Ver meus projetos no GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="pagina-programa" hidden></main>
+
+  <footer class="rodape">
+    <small>Feito por LukDev</small>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
