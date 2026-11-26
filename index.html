@@ -16,18 +16,31 @@
       <a href="#programas">Programas</a>
       <a href="#sites">Sites</a>
       <a href="#sobre">Sobre</a>
+      <a href="#tecnologias">Tecnologias</a>
     </nav>
   </header>
 
   <main id="pagina-inicial">
     <section class="faixa hero" id="inicio">
-      <div class="conteudo">
-        <h1>Software rápido, bonito e direto ao ponto.</h1>
-        <p class="lead">Otimização do Windows, recuperação de arquivos, jogos e produção de vídeo. Ferramentas leves, com interface moderna, para quem quer resultado sem complicação.</p>
-        <div class="acoes">
-          <a class="btn btn-destaque" href="#programas">Ver programas</a>
-          <a class="btn" id="hero-github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <div class="conteudo hero-grade">
+        <div class="hero-texto">
+          <p class="ola">LukDev · Engenharia de software</p>
+          <h1>Do desktop à nuvem, software que resolve.</h1>
+          <p class="lead">Desenvolvo aplicativos para Windows, plataformas web e automações que rodam 24 horas. Cuido de cada etapa, da arquitetura ao deploy, e entrego produtos completos, publicados e em uso.</p>
+          <div class="acoes">
+            <a class="btn btn-destaque" href="#programas">Conhecer os projetos</a>
+            <a class="btn" id="hero-github" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <ul class="pilares">
+            <li>Aplicativos Windows</li>
+            <li>Plataformas web</li>
+            <li>Automação e bots</li>
+          </ul>
         </div>
+        <aside class="painel-producao" aria-label="Projetos em produção">
+          <div class="janela-barra"><span>Em produção</span><span class="janela-botoes"><i></i><i></i><i></i></span></div>
+          <ul id="em-producao"></ul>
+        </aside>
       </div>
     </section>
 
@@ -61,10 +74,27 @@
     <section class="faixa" id="sobre">
       <div class="conteudo">
         <div class="cartao sobre">
-          <h2>Sobre</h2>
-          <p>Sou o LukDev, engenheiro de software. Desenvolvo programas para Windows com foco em desempenho, interface limpa e facilidade de uso: ferramentas que deixam o PC mais rápido, recuperam arquivos perdidos, organizam jogos e automatizam a produção de vídeos.</p>
+          <h2>Sobre mim</h2>
+          <div class="sobre-texto">
+            <p>Sou o LukDev, engenheiro de software. Gosto de transformar problemas do dia a dia em ferramentas simples de usar, rápidas e com visual caprichado.</p>
+            <p>Trabalho do começo ao fim de cada projeto: penso na ideia, desenho a interface, escrevo o código, cuido do servidor e publico. Hoje mantenho programas para Windows, sites de clientes e plataformas próprias que se atualizam o dia todo com robôs rodando sozinhos em servidor.</p>
+            <p>Meu foco é desempenho, interface limpa e automação: se uma tarefa se repete, ela pode virar um programa.</p>
+          </div>
           <a class="btn" id="sobre-github" href="#" target="_blank" rel="noopener">Ver meus projetos no GitHub</a>
         </div>
+
+        <h3 class="sub">O que eu faço</h3>
+        <div id="areas" class="grade-areas"></div>
+      </div>
+    </section>
+
+    <section class="faixa" id="tecnologias">
+      <div class="conteudo">
+        <div class="secao-topo">
+          <h2>Ferramentas e tecnologias</h2>
+        </div>
+        <p class="lead-secao">Linguagens, frameworks e serviços que uso no dia a dia para construir, publicar e automatizar os projetos.</p>
+        <div id="lista-tec" class="grade-tec"></div>
       </div>
     </section>
   </main>

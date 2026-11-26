@@ -1,4 +1,4 @@
-import { PROGRAMAS, SITES, CONTATO } from "./programas.js";
+import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
 
 {
   const $ = (s) => document.querySelector(s);
@@ -86,6 +86,40 @@ import { PROGRAMAS, SITES, CONTATO } from "./programas.js";
     </article>`;
   }
   $("#lista-sites").innerHTML = SITES.map(cartaoSite).join("");
+
+  /* ---------- Painel "Em produção" do topo ---------- */
+  function renderProducao() {
+    const itens = [
+      ...PROGRAMAS.map((p) => ({ nome: p.nome, icone: p.icone, cor: corDe(p), info: p.versao ? "v" + p.versao : p.categoria, tipo: p.tipo === "assinatura" ? "Software · assinatura" : "Software · grátis", link: "#" + p.id })),
+      ...SITES.filter((s) => s.status === "no-ar").map((s) => ({ nome: s.nome, icone: s.icone, cor: "#0067c0", info: "No ar", tipo: s.tipo, link: s.url, externo: true }))
+    ];
+    $("#em-producao").innerHTML = itens.map((i) => `<li>
+      <a href="${esc(i.link)}" ${i.externo ? externo : ""}>
+        <span class="icone pequeno${i.icone ? " com-imagem" : ""}" style="--cor:${esc(i.cor)}" data-inicial="${esc(inicial(i.nome))}">${i.icone ? `<img src="${esc(i.icone)}" alt="">` : ""}</span>
+        <span class="prod-nome"><b>${esc(i.nome)}</b><small>${esc(i.tipo)}</small></span>
+        <span class="prod-status"><i></i>${esc(i.info)}</span>
+      </a></li>`).join("");
+  }
+  renderProducao();
+
+  /* ---------- O que eu faço ---------- */
+  const SIMBOLOS = {
+    janela: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6"/><circle cx="9" cy="6.5" r=".6"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    robo: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/>',
+    video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'
+  };
+  $("#areas").innerHTML = AREAS.map((a) => `<div class="area">
+      <span class="area-icone"><svg viewBox="0 0 24 24" aria-hidden="true">${SIMBOLOS[a.icone] || SIMBOLOS.janela}</svg></span>
+      <h4>${esc(a.titulo)}</h4>
+      <p>${esc(a.texto)}</p>
+    </div>`).join("");
+
+  /* ---------- Ferramentas e tecnologias ---------- */
+  $("#lista-tec").innerHTML = TECNOLOGIAS.map((g) => `<div class="grupo-tec">
+      <h4>${esc(g.grupo)}</h4>
+      <div class="chips">${g.itens.map((i) => `<span>${esc(i)}</span>`).join("")}</div>
+    </div>`).join("");
 
   /* ---------- Página de cada programa (#id) ---------- */
   function paginaPrograma(p) {
@@ -183,6 +217,7 @@ import { PROGRAMAS, SITES, CONTATO } from "./programas.js";
       }
     }));
     renderLista();
+    renderProducao();
     if (!$("#pagina-programa").hidden) rota();
   }
 

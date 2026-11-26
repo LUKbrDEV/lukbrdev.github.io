@@ -122,7 +122,7 @@ export const SITES = [
     status: "no-ar",
     tipo: "Site de ofertas",
     resumo: "Promoções e cupons das maiores lojas do Brasil, com coleta automática de ofertas, comunidade e grupos no WhatsApp e no Telegram.",
-    tecnologias: ["Next.js", "Supabase", "Automação"],
+    tecnologias: ["Next.js", "Supabase", "Node.js"],
     url: "https://www.mukiofertas.com.br/"
   },
   {
@@ -142,9 +142,47 @@ export const SITES = [
     status: "desenvolvimento",
     tipo: "Plataforma ambiental",
     resumo: "Plataforma de relatos ambientais do Cerrado, com área para órgãos de segurança parceiros receberem as denúncias e painel administrativo.",
-    tecnologias: ["Next.js", "Painel admin"],
+    tecnologias: ["Next.js", "React", "Vercel"],
     url: ""
   }
+];
+
+/* =========================================================
+   O QUE VOCÊ FAZ — aparece na seção "Sobre"
+   ========================================================= */
+export const AREAS = [
+  {
+    icone: "janela",
+    titulo: "Programas para Windows",
+    texto: "Aplicativos desktop com interface moderna no estilo Windows 11: otimização do sistema, recuperação de dados, launcher de jogos e edição de vídeo."
+  },
+  {
+    icone: "web",
+    titulo: "Sites e plataformas web",
+    texto: "Sites institucionais, plataformas com login, painel administrativo e banco de dados, do design à publicação com domínio próprio."
+  },
+  {
+    icone: "robo",
+    titulo: "Automação e bots",
+    texto: "Robôs que rodam sozinhos em servidor: coleta de dados, integração com APIs de lojas e postagem automática no Telegram e no WhatsApp."
+  },
+  {
+    icone: "video",
+    titulo: "Vídeo e conteúdo com IA",
+    texto: "Ferramentas que geram cortes e vídeos curtos automaticamente, com narração por inteligência artificial, prontos para TikTok, Reels e Shorts."
+  }
+];
+
+/* =========================================================
+   FERRAMENTAS E TECNOLOGIAS — aparecem na seção "Tecnologias"
+   ========================================================= */
+export const TECNOLOGIAS = [
+  { grupo: "Linguagens", itens: ["JavaScript", "TypeScript", "C#", "Python", "SQL"] },
+  { grupo: "Front-end e desktop", itens: ["React", "Next.js", "HTML5", "CSS3", "Vite", "WPF"] },
+  { grupo: "Back-end e APIs", itens: ["Node.js", ".NET", "APIs REST", "Webhooks", "WebSockets", "OAuth / JWT"] },
+  { grupo: "Banco de dados", itens: ["PostgreSQL", "Supabase", "SQLite", "Redis"] },
+  { grupo: "DevOps e infraestrutura", itens: ["Linux", "Docker", "Nginx", "Cloudflare", "Vercel", "CI/CD", "SSH"] },
+  { grupo: "Ferramentas", itens: ["Git", "GitHub", "VS Code", "Visual Studio", "Postman", "npm"] }
 ];
 
 /* Seus links de contato */
