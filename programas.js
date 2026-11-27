@@ -153,7 +153,7 @@ export const SITES = [
     tipo: "Plataforma ambiental",
     resumo: "Plataforma de relatos ambientais do Cerrado, com área para órgãos de segurança parceiros receberem as denúncias e painel administrativo.",
     tecnologias: ["Next.js", "React", "Vercel"],
-    url: ""
+    url: "https://www.protegemeucerrado.com.br/"
   }
 ];
 
