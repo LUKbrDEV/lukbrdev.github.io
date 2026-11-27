@@ -149,7 +149,7 @@ export const SITES = [
     id: "protege-meu-cerrado",
     nome: "Protege meu Cerrado",
     icone: "icones/protege-meu-cerrado.svg",
-    status: "desenvolvimento",
+    status: "no-ar",
     tipo: "Plataforma ambiental",
     resumo: "Plataforma de relatos ambientais do Cerrado, com área para órgãos de segurança parceiros receberem as denúncias e painel administrativo.",
     tecnologias: ["Next.js", "React", "Vercel"],
