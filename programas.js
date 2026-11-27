@@ -112,7 +112,7 @@ export const PROGRAMAS = [
 
 /* =========================================================
    SITES QUE VOCÊ DESENVOLVEU — aparecem na seção "Sites"
-   status: "no-ar" ou "desenvolvimento"
+   status: "no-ar" ou "desenvolvimento" (em desenvolvimento com url mostra "Ver prévia")
    ========================================================= */
 export const SITES = [
   {
@@ -134,6 +134,16 @@ export const SITES = [
     resumo: "Site da advogada Natassha Santos, de Paracatu-MG, com visual sofisticado em vinho e dourado e efeitos 3D.",
     tecnologias: ["Next.js", "CSS"],
     url: "https://natasshasantos.adv.br"
+  },
+  {
+    id: "lkbarber",
+    nome: "LKBarber",
+    icone: "icones/lkbarber.png",
+    status: "desenvolvimento",
+    tipo: "App de agendamento · assinatura",
+    resumo: "Agenda online para barbearias, instalável no celular. O cliente agenda em segundos sem cadastro; dono e barbeiros gerenciam horários e equipe no painel, com cobrança recorrente automática.",
+    tecnologias: ["JavaScript", "PWA", "Supabase"],
+    url: "https://lukbrdev.github.io/barbearia/"
   },
   {
     id: "protege-meu-cerrado",

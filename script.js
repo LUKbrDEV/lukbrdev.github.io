@@ -80,8 +80,8 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
       <span class="selo">${esc(s.tipo)}</span>
       <p>${esc(s.resumo)}</p>
       <div class="tags">${(s.tecnologias || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
-      ${noAr && s.url
-        ? `<a class="btn" href="${esc(s.url)}" ${externo}>Acessar site</a>`
+      ${s.url
+        ? `<a class="btn" href="${esc(s.url)}" ${externo}>${noAr ? "Acessar site" : "Ver prévia"}</a>`
         : `<span class="btn desativado">Em breve</span>`}
     </article>`;
   }
