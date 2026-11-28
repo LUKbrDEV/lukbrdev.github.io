@@ -116,21 +116,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   }
   $("#lista-sites").innerHTML = SITES.map(cartaoSite).join("");
 
-  /* ---------- Painel de status do topo ---------- */
-  function renderProducao() {
-    const itens = [
-      ...PROGRAMAS.map((p) => ({ ...p, info: p.versao ? "v" + p.versao : "em produção", sub: p.tipo === "assinatura" ? "software · assinatura" : "software · grátis", link: "#" + p.id })),
-      ...SITES.filter((s) => s.status === "no-ar").map((s) => ({ ...s, info: "online", sub: "web · " + s.tipo.split("·")[0].trim().toLowerCase(), link: s.url, externo: true }))
-    ];
-    $("#em-producao").innerHTML = itens.map((i) => `<li>
-      <a href="${esc(i.link)}" ${i.externo ? externo : ""}>
-        ${icone(i)}
-        <span class="prod-nome"><b>${esc(i.nome)}</b><small>${esc(i.sub)}</small></span>
-        <span class="prod-status"><i></i>${esc(i.info)}</span>
-      </a></li>`).join("");
-  }
-  renderProducao();
-
   /* ---------- O que eu faço ---------- */
   const SIMBOLOS = {
     janela: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6"/><circle cx="9" cy="6.5" r=".6"/>',
@@ -254,7 +239,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
       }
     }));
     renderLista();
-    renderProducao();
     if (!$("#pagina-programa").hidden) rota();
   }
 

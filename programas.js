@@ -46,6 +46,50 @@ export const PROGRAMAS = [
     ],
     site: "https://lukclips.pages.dev"
   },
+   {
+    id: "lkgestao",              // sem espaços nem acentos; vira o link #meu-programa
+    icone: "icones/lkgestao.png",
+    cor: "#f39e01fa",                  // cor do brilho atrás do ícone
+    tags: ["Sistema de gestão", "Controle de estoque", "Controle financeiro"],
+    nome: "LKgestão",                  // nome do programa
+    tipo: "assinatura",                  // ou "assinatura"
+    categoria: "Gestão de negócios",              // categoria do programa
+    resumo: "Programa de gestão para empresas, com controle de estoque, financeiro e relatórios.",
+    descricao: "Gestão completa para empresas, com controle de estoque, financeiro, vendas e relatórios detalhados.",
+    recursos: [
+      "Controle de estoque com entrada e saída de produtos",
+      "Controle financeiro com lançamentos e relatórios",
+      "Controle de vendas com pedidos e faturas",
+      "Cálculos automáticos de lucro e despesas",
+    ],
+    requisitos: "Windows 10 ou 11",
+    versao: "0.5",
+    tamanho: "104 MB",
+    download: "",
+    github: "https://github.com/LUKbrDEV/lkgestao"   // repositório com Releases: versão e download saem daqui
+  },
+    {
+    id: "Orbita",              // sem espaços nem acentos; vira o link #meu-programa
+    icone: "icones/orbita.png",
+    cor: "#7e550a7a",                  // cor do brilho atrás do ícone
+    tags: ["Otimização", "Limpeza e Fluidez"],
+    nome: "Órbita",                  // nome do programa
+    tipo: "gratis",                  // ou "assinatura"
+    categoria: "Otimização",              // categoria do programa
+    resumo: "Programa de otimização e limpeza em nível profundo do Windows, com interface moderna e intuitiva.",
+    descricao: "Texto mais completo que aparece na página do programa.",
+    recursos: [
+      "Efetua limpeza de arquivos temporários e cache e outros",
+      "Faz limpeza em nível de sistema, removendo arquivos inúteis e liberando espaço",
+      "Otimizador de desempenho, melhorando a fluidez do Windows",
+      "Interface moderna e intuitiva, fácil de usar"
+    ],
+    requisitos: "Windows 10 ou 11",
+    versao: "1.0",
+    tamanho: "104 MB",
+    download: "https://github.com/LUKbrDEV/Orbita/releases/download/V1.1.0/Orbita-Portatil-1.1.0.exe",
+    github: "https://github.com/LUKbrDEV/Orbita"   // repositório com Releases: versão e download saem daqui
+  },
   {
     id: "driveboy",
     tags: ["Limpeza", "Otimização", "Windows 11"],
