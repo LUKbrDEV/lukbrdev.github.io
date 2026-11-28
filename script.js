@@ -4,46 +4,72 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const inicial = (nome) => nome.trim().charAt(0).toUpperCase();
-  // Ícone: imagem do programa; se não carregar, volta para a inicial colorida
+  // Ícone oficial; se não carregar tenta o reserva (e a pasta public/), por fim mostra a inicial colorida
   const icone = (p) => `<span class="icone${p.icone ? " com-imagem" : ""}" style="--cor:${esc(corDe(p))}" data-inicial="${esc(inicial(p.nome))}">${
-    p.icone ? `<img src="${esc(p.icone)}" alt="" onerror="this.parentElement.classList.remove('com-imagem');this.remove()">` : ""}</span>`;
-  const corDe = (p) => p.cor || (p.tipo === "gratis" ? "#0f7b0f" : "#0067c0");
+    p.icone ? `<img src="${esc(p.icone)}" alt="" loading="lazy" data-reserva="${esc(p.iconeReserva || "")}" onerror="iconeFalhou(this)">` : ""}</span>`;
+  window.iconeFalhou = (img) => {
+    const tentativas = [img.dataset.reserva, img.dataset.reserva && "public/" + img.dataset.reserva, !/^https?:|^public\//.test(img.getAttribute("src")) && "public/" + img.getAttribute("src")]
+      .filter((x) => x && !(img.dataset.tentou || "").split("|").includes(x) && x !== img.getAttribute("src"));
+    if (tentativas.length) {
+      img.dataset.tentou = (img.dataset.tentou || "") + "|" + img.getAttribute("src");
+      img.src = tentativas[0];
+    } else {
+      img.parentElement.classList.remove("com-imagem");
+      img.remove();
+    }
+  };
+  const corDe = (p) => p.cor || "#3b82f6";
   const tipoTexto = (p) => ({ gratis: "Grátis", assinatura: "Assinatura", site: "Site" }[p.tipo] || "");
   const externo = 'target="_blank" rel="noopener"';
 
-  $("#hero-github").href = CONTATO.github;
-  $("#sobre-github").href = CONTATO.github;
+  for (const id of ["hero-github", "menu-github", "rodape-github"]) $("#" + id).href = CONTATO.github;
+  $("#ano").textContent = new Date().getFullYear();
 
-  /* ---------- Lista ---------- */
+  // Menu do celular
+  $("#menu-botao").addEventListener("click", () => {
+    const aberto = $("#menu").classList.toggle("aberto");
+    $("#menu-botao").setAttribute("aria-expanded", aberto);
+  });
+  $("#menu").addEventListener("click", (e) => { if (e.target.closest("a")) $("#menu").classList.remove("aberto"); });
+
+  /* ---------- Programas ---------- */
   function precoTexto(p) {
     if (p.tipo === "gratis") return "Grátis";
     const comPreco = (p.planos || []).filter((x) => /R\$/.test(x.preco));
     return comPreco.length ? "A partir de " + comPreco[0].preco : "Assinatura";
   }
 
-  function botaoBaixar(p, rotulo = "Baixar") {
-    if (p.download) return `<a class="btn btn-destaque" href="${esc(p.download)}" download>${rotulo}</a>`;
-    if (p.github && !p._buscado) return `<span class="btn btn-destaque desativado">Buscando…</span>`;
-    return `<span class="btn desativado" title="Ainda não há instalador publicado">Em breve</span>`;
+  function botaoBaixar(p, rotulo = "Baixar", classe = "btn btn-verde") {
+    if (p.download) return `<a class="${classe}" href="${esc(p.download)}" download>${rotulo}</a>`;
+    if (p.github && !p._buscado) return `<span class="${classe} desativado">Buscando…</span>`;
+    return `<span class="${classe} desativado" title="Ainda não há instalador publicado">Em breve</span>`;
   }
 
-  function botao(p) {
-    if (p.tipo === "gratis") return botaoBaixar(p);
-    if (p.tipo === "site") return `<a class="btn btn-destaque" href="${esc(p.site)}" ${externo}>Acessar site</a>`;
-    if (p.site) return `<a class="btn" href="${esc(p.site)}" ${externo}>Mais informações</a>`;
-    return `<a class="btn" href="#${esc(p.id)}">Mais informações</a>`;
+  function acaoCartao(p) {
+    if (p.tipo === "gratis") return botaoBaixar(p, "Baixar ↓", "link-verde");
+    if (p.site) return `<a class="link-verde" href="${esc(p.site)}" ${externo}>Conhecer ↗</a>`;
+    return `<a class="link-verde" href="#${esc(p.id)}">Ver projeto →</a>`;
   }
 
-  function item(p) {
-    return `<li class="item">
-      ${icone(p)}
-      <div class="item-info">
+  function miniCapa(item, href) {
+    return `<a class="mini-capa" href="${esc(href)}" style="--cor:${esc(item.cor || "#3b82f6")}" ${/^https?:/.test(href) ? externo : ""} aria-label="${esc(item.nome)}">${icone(item)}</a>`;
+  }
+
+  function cartaoPrograma(p) {
+    return `<article class="linha-projeto">
+      ${miniCapa(p, "#" + p.id)}
+      <div class="lp-info">
+        <p class="kicker"><span class="verde">${p.tipo === "gratis" ? "GRÁTIS" : "ASSINATURA"}</span> WINDOWS · ${esc(p.categoria.toUpperCase())}</p>
         <h3><a href="#${esc(p.id)}">${esc(p.nome)}</a></h3>
         <p>${esc(p.resumo)}</p>
-        <div class="meta"><span class="etiqueta ${esc(p.tipo)}">${tipoTexto(p)}</span><span>${esc(p.categoria)}</span>${p.versao ? `<span>Versão ${esc(p.versao)}</span>` : ""}</div>
+        <div class="tags">${(p.tags || []).map((r) => `<span>${esc(r)}</span>`).join("")}</div>
       </div>
-      <div class="item-acao">${p.tipo === "assinatura" ? `<span class="preco">${esc(precoTexto(p))}</span>` : ""}${botao(p)}</div>
-    </li>`;
+      <div class="lp-lado">
+        <span class="status-linha">${p.versao ? "v" + esc(p.versao) : "em produção"}</span>
+        ${p.tipo === "assinatura" ? `<span class="preco">${esc(precoTexto(p))}</span>` : ""}
+        <div class="lp-acoes"><a class="link-cinza" href="#${esc(p.id)}">Detalhes</a>${acaoCartao(p)}</div>
+      </div>
+    </article>`;
   }
 
   let filtro = "todos";
@@ -53,7 +79,7 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
       (filtro === "todos" || p.tipo === filtro) &&
       (p.nome + " " + p.resumo + " " + p.categoria).toLowerCase().includes(termo)
     );
-    $("#lista").innerHTML = itens.map(item).join("");
+    $("#lista").innerHTML = itens.map(cartaoPrograma).join("");
     $("#vazio").hidden = itens.length > 0;
   }
 
@@ -67,36 +93,39 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   );
   $("#busca").addEventListener("input", renderLista);
 
-  /* ---------- Sites desenvolvidos ---------- */
+  /* ---------- Sites ---------- */
   function cartaoSite(s) {
     const noAr = s.status === "no-ar";
-    const img = s.icone ? `<img src="${esc(s.icone)}" alt="" onerror="this.parentElement.classList.remove('com-imagem');this.remove()">` : "";
-    return `<article class="site-card">
-      <div class="site-topo">
-        <span class="icone${s.icone ? " com-imagem" : ""}" style="--cor:#0067c0" data-inicial="${esc(inicial(s.nome))}">${img}</span>
-        <span class="etiqueta ${noAr ? "no-ar" : "dev"}">${noAr ? "No ar" : "Em desenvolvimento"}</span>
+    const link = s.url
+      ? `<a class="link-verde" href="${esc(s.url)}" ${externo}>${noAr ? "Acessar ↗" : "Ver prévia ↗"}</a>`
+      : `<span class="link-verde desativado">Em breve</span>`;
+    return `<article class="linha-projeto">
+      ${miniCapa(s, s.url || "#sites")}
+      <div class="lp-info">
+        <p class="kicker"><span class="verde">WEB</span> ${esc(s.tipo.toUpperCase())}</p>
+        <h3>${s.url ? `<a href="${esc(s.url)}" ${externo}>${esc(s.nome)}</a>` : esc(s.nome)}</h3>
+        <p>${esc(s.resumo)}</p>
+        <div class="tags">${(s.tecnologias || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
       </div>
-      <h3>${esc(s.nome)}</h3>
-      <span class="selo">${esc(s.tipo)}</span>
-      <p>${esc(s.resumo)}</p>
-      <div class="tags">${(s.tecnologias || []).map((x) => `<span>${esc(x)}</span>`).join("")}</div>
-      ${s.url
-        ? `<a class="btn" href="${esc(s.url)}" ${externo}>${noAr ? "Acessar site" : "Ver prévia"}</a>`
-        : `<span class="btn desativado">Em breve</span>`}
+      <div class="lp-lado">
+        <span class="status-linha${noAr ? "" : " dev"}">${noAr ? "no ar" : "em desenvolvimento"}</span>
+        ${s.url ? `<span class="preco">${esc(s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</span>` : ""}
+        <div class="lp-acoes">${link}</div>
+      </div>
     </article>`;
   }
   $("#lista-sites").innerHTML = SITES.map(cartaoSite).join("");
 
-  /* ---------- Painel "Em produção" do topo ---------- */
+  /* ---------- Painel de status do topo ---------- */
   function renderProducao() {
     const itens = [
-      ...PROGRAMAS.map((p) => ({ nome: p.nome, icone: p.icone, cor: corDe(p), info: p.versao ? "v" + p.versao : p.categoria, tipo: p.tipo === "assinatura" ? "Software · assinatura" : "Software · grátis", link: "#" + p.id })),
-      ...SITES.filter((s) => s.status === "no-ar").map((s) => ({ nome: s.nome, icone: s.icone, cor: "#0067c0", info: "No ar", tipo: s.tipo, link: s.url, externo: true }))
+      ...PROGRAMAS.map((p) => ({ ...p, info: p.versao ? "v" + p.versao : "em produção", sub: p.tipo === "assinatura" ? "software · assinatura" : "software · grátis", link: "#" + p.id })),
+      ...SITES.filter((s) => s.status === "no-ar").map((s) => ({ ...s, info: "online", sub: "web · " + s.tipo.split("·")[0].trim().toLowerCase(), link: s.url, externo: true }))
     ];
     $("#em-producao").innerHTML = itens.map((i) => `<li>
       <a href="${esc(i.link)}" ${i.externo ? externo : ""}>
-        <span class="icone pequeno${i.icone ? " com-imagem" : ""}" style="--cor:${esc(i.cor)}" data-inicial="${esc(inicial(i.nome))}">${i.icone ? `<img src="${esc(i.icone)}" alt="">` : ""}</span>
-        <span class="prod-nome"><b>${esc(i.nome)}</b><small>${esc(i.tipo)}</small></span>
+        ${icone(i)}
+        <span class="prod-nome"><b>${esc(i.nome)}</b><small>${esc(i.sub)}</small></span>
         <span class="prod-status"><i></i>${esc(i.info)}</span>
       </a></li>`).join("");
   }
@@ -110,12 +139,12 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
     video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'
   };
   $("#areas").innerHTML = AREAS.map((a) => `<div class="area">
-      <span class="area-icone"><svg viewBox="0 0 24 24" aria-hidden="true">${SIMBOLOS[a.icone] || SIMBOLOS.janela}</svg></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">${SIMBOLOS[a.icone] || SIMBOLOS.janela}</svg>
       <h4>${esc(a.titulo)}</h4>
       <p>${esc(a.texto)}</p>
     </div>`).join("");
 
-  /* ---------- Ferramentas e tecnologias ---------- */
+  /* ---------- Stack ---------- */
   $("#lista-tec").innerHTML = TECNOLOGIAS.map((g) => `<div class="grupo-tec">
       <h4>${esc(g.grupo)}</h4>
       <div class="chips">${g.itens.map((i) => `<span>${esc(i)}</span>`).join("")}</div>
@@ -123,37 +152,45 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
 
   /* ---------- Página de cada programa (#id) ---------- */
   function paginaPrograma(p) {
-    const ficha = [["Tipo", tipoTexto(p)], ["Categoria", p.categoria], ["Versão", p.versao], ["Tamanho", p.tamanho], ["Requisitos", p.requisitos]]
+    const meta = [["Tipo", tipoTexto(p)], ["Categoria", p.categoria], ["Versão", p.versao], ["Tamanho", p.tamanho], ["Requisitos", p.requisitos]]
       .filter(([, v]) => v)
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
 
     const acao = p.tipo === "gratis"
-      ? botaoBaixar(p, "Baixar grátis")
-      : `<a class="btn btn-destaque" href="${esc(p.site)}" ${externo}>${p.tipo === "site" ? "Acessar site" : "Assinar no site oficial"}</a>`;
+      ? botaoBaixar(p, "Baixar grátis ↓")
+      : `<a class="btn btn-verde" href="${esc(p.site)}" ${externo}>Assinar no site oficial ↗</a>`;
 
     const planos = (p.planos || []).length
-      ? `<h2 style="margin-top:36px">Planos</h2><div class="planos">${p.planos.map((x, i) => `
+      ? `<div class="prog-secao"><p class="kicker"><span class="verde">//</span> PLANOS</p><div class="planos">${p.planos.map((x, i) => `
           <div class="plano ${i === p.planos.length - 1 ? "destaque" : ""}">
             <span>${esc(x.nome)}</span><b>${esc(x.preco)}</b><p>${esc(x.detalhe)}</p>
-          </div>`).join("")}</div>`
+          </div>`).join("")}</div></div>`
       : "";
 
-    return `<section class="faixa"><div class="conteudo">
-      <a class="voltar" href="#programas">← Programas</a>
-      <div class="prog-cabeca">
-        ${icone(p)}
-        <div><h1>${esc(p.nome)}</h1><p>${esc(p.resumo)}</p></div>
-        ${acao}
+    const i = PROGRAMAS.indexOf(p), prox = PROGRAMAS[(i + 1) % PROGRAMAS.length];
+
+    return `<section class="faixa hero"><div class="conteudo">
+      <a class="voltar" href="#programas">← Todos os projetos</a>
+      <div class="prog-topo">
+        <p class="kicker" style="margin-top:20px"><span class="verde">VISÃO GERAL</span> ${esc(p.categoria.toUpperCase())} · WINDOWS</p>
+        <h1>${esc(p.nome)}</h1>
+        <p class="lead">${esc(p.resumo)}</p>
+        <dl class="meta">${meta}</dl>
+        <div class="acoes" style="margin-top:0">${acao}</div>
       </div>
-      <div class="prog-corpo">
-        <div class="cartao">
-          <p>${esc(p.descricao)}</p>
-          <h3>O que ele faz</h3>
-          <ul class="recursos">${(p.recursos || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-        </div>
-        <div class="cartao"><h3>Detalhes</h3><dl class="ficha">${ficha}</dl></div>
+      <div class="mini-capa prog-capa" style="--cor:${esc(p.cor || "#3b82f6")}">${icone(p)}</div>
+      <div class="prog-secao">
+        <p class="kicker"><span class="verde">//</span> SOBRE O PROGRAMA</p>
+        <p>${esc(p.descricao)}</p>
+      </div>
+      <div class="prog-secao">
+        <p class="kicker"><span class="verde">//</span> O QUE ELE FAZ</p>
+        <ul class="recursos">${(p.recursos || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
       </div>
       ${planos}
+      ${prox && prox !== p ? `<a class="cta" href="#${esc(prox.id)}" style="text-decoration:none">
+        <div><p class="kicker" style="margin-bottom:6px">PRÓXIMO PROJETO</p><h3>${esc(prox.nome)}</h3></div>
+        <span class="link-verde">Ver projeto →</span></a>` : ""}
     </div></section>`;
   }
 
@@ -169,7 +206,7 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
     } else {
       const voltandoDeProg = !pag.hidden;
       inicio.hidden = false; pag.hidden = true;
-      document.title = "LukDev Programas";
+      document.title = "LukDev · Engenharia de software";
       if (voltandoDeProg && id) document.getElementById(id)?.scrollIntoView();
     }
   }
@@ -220,6 +257,74 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
     renderProducao();
     if (!$("#pagina-programa").hidden) rota();
   }
+
+  /* ---------- Fundo interativo: código que aparece onde o mouse passa ---------- */
+  function fundoInterativo() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = document.createElement("canvas");
+    cv.className = "fundo";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.prepend(cv);
+    const ctx = cv.getContext("2d");
+    const TAM = 18, RAIO = 4, SIMBOLOS = "01{}<>/;=+*#$[]()";
+    let W, H, cols, rows, forca, letra, ativos = new Set(), rodando = false, ultimo = null;
+
+    function redimensionar() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / TAM); rows = Math.ceil(H / TAM);
+      forca = new Float32Array(cols * rows);
+      letra = new Uint8Array(cols * rows).map(() => Math.random() * SIMBOLOS.length);
+      ativos.clear();
+    }
+
+    function carimbar(x, y) {
+      const cx = Math.floor(x / TAM), cy = Math.floor(y / TAM);
+      for (let dy = -RAIO; dy <= RAIO; dy++) for (let dx = -RAIO; dx <= RAIO; dx++) {
+        const gx = cx + dx, gy = cy + dy;
+        if (gx < 0 || gy < 0 || gx >= cols || gy >= rows) continue;
+        const d = Math.hypot(dx, dy) / RAIO;
+        if (d > 1) continue;
+        const i = gy * cols + gx;
+        forca[i] = Math.min(1, forca[i] + (1 - d) * 0.5 * Math.random());
+        ativos.add(i);
+      }
+    }
+
+    function quadro() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = "500 12px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (const i of ativos) {
+        forca[i] *= 0.955;
+        const v = forca[i];
+        if (v < 0.02) { forca[i] = 0; ativos.delete(i); continue; }
+        if (Math.random() < 0.04) letra[i] = Math.random() * SIMBOLOS.length;
+        ctx.fillStyle = `rgba(163, 230, 53, ${(v * 0.95).toFixed(3)})`;
+        ctx.fillText(SIMBOLOS[letra[i]], (i % cols) * TAM + TAM / 2, Math.floor(i / cols) * TAM + TAM / 2);
+      }
+      if (ativos.size && !document.hidden) requestAnimationFrame(quadro);
+      else { rodando = false; ctx.clearRect(0, 0, W, H); }
+    }
+
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const p = { x: e.clientX, y: e.clientY };
+      if (ultimo) {
+        const dist = Math.hypot(p.x - ultimo.x, p.y - ultimo.y), passos = Math.max(1, Math.floor(dist / (TAM / 1.5)));
+        for (let k = 1; k <= passos; k++) carimbar(ultimo.x + (p.x - ultimo.x) * k / passos, ultimo.y + (p.y - ultimo.y) * k / passos);
+      } else carimbar(p.x, p.y);
+      ultimo = p;
+      if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+    }, { passive: true });
+    addEventListener("pointerleave", () => { ultimo = null; });
+    document.addEventListener("mouseleave", () => { ultimo = null; });
+    addEventListener("resize", redimensionar);
+    redimensionar();
+  }
+  fundoInterativo();
 
   window.addEventListener("hashchange", rota);
   renderLista();

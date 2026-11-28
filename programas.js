@@ -2,9 +2,12 @@
    LISTA DE PROGRAMAS — edite só este arquivo para
    adicionar, remover ou mudar programas do site.
 
-   cor:    cor do ícone do programa (usada se não houver imagem)
-   icone:  imagem do ícone, colocada em public/icones (ex.: "icones/driveboy.svg").
-           Se o arquivo não existir, aparece a inicial do nome na cor acima.
+   cor:    cor do ícone e do brilho da capa
+   tags:   etiquetas curtas que aparecem no cartão
+   icone:  ícone oficial do projeto: um endereço (https://...) ou um arquivo em
+           public/icones (ex.: "icones/driveboy.svg").
+   iconeReserva: arquivo usado se o ícone principal não carregar.
+           Se nenhum carregar, aparece a inicial do nome na cor acima.
    github: "usuario/repositorio" -> o site busca sozinho a última Release
            no GitHub: versão atual, tamanho e o link do instalador (.exe)
    tipo: "gratis"     -> botão "Baixar" baixa direto o instalador da Release;
@@ -14,8 +17,10 @@
 export const PROGRAMAS = [
   {
     id: "lukclips",
-    icone: "icones/lukclips.svg",
-    cor: "#0067c0",
+    tags: ["Cortes verticais", "Mapa de calor", "Legendas"],
+    icone: "https://lukclips.pages.dev/apple-touch-icon.png",
+    cor: "#c04fd8",
+    iconeReserva: "icones/lukclips.svg",
     nome: "LukClips",
     tipo: "assinatura",
     categoria: "Vídeo",
@@ -43,8 +48,9 @@ export const PROGRAMAS = [
   },
   {
     id: "driveboy",
+    tags: ["Limpeza", "Otimização", "Windows 11"],
     icone: "icones/driveboy.svg",
-    cor: "#0f7b0f",
+    cor: "#00c8e0",
     nome: "DriveBoy",
     tipo: "gratis",
     categoria: "Otimização",
@@ -66,6 +72,7 @@ export const PROGRAMAS = [
   },
   {
     id: "lukrecovery",
+    tags: ["Varredura profunda", "HD externo", "Seleção de arquivos"],
     icone: "icones/lukrecovery.svg",
     cor: "#ca5010",
     nome: "LukRecovery",
@@ -89,6 +96,7 @@ export const PROGRAMAS = [
   },
   {
     id: "game-launcher",
+    tags: ["Steam", "Epic Games", "Monitor de hardware"],
     icone: "icones/game-launcher.svg",
     cor: "#8764b8",
     nome: "Game Launcher",
@@ -117,8 +125,10 @@ export const PROGRAMAS = [
 export const SITES = [
   {
     id: "mukiofertas",
+    cor: "#f07a1a",
+    iconeReserva: "icones/mukiofertas.svg",
     nome: "MukiOfertas",
-    icone: "icones/mukiofertas.svg",
+    icone: "https://www.mukiofertas.com.br/apple-icon.png",
     status: "no-ar",
     tipo: "Site de ofertas",
     resumo: "Promoções e cupons das maiores lojas do Brasil, com coleta automática de ofertas, comunidade e grupos no WhatsApp e no Telegram.",
@@ -127,8 +137,10 @@ export const SITES = [
   },
   {
     id: "natassha",
+    cor: "#8a1c3a",
+    iconeReserva: "icones/natassha.svg",
     nome: "Natassha Santos Advocacia",
-    icone: "icones/natassha.svg",
+    icone: "https://natasshasantos.adv.br/apple-icon.png",
     status: "no-ar",
     tipo: "Site institucional",
     resumo: "Site da advogada Natassha Santos, de Paracatu-MG, com visual sofisticado em vinho e dourado e efeitos 3D.",
@@ -137,6 +149,7 @@ export const SITES = [
   },
   {
     id: "lkbarber",
+    cor: "#b08a4a",
     nome: "LKBarber",
     icone: "icones/lkbarber.png",
     status: "desenvolvimento",
@@ -147,8 +160,10 @@ export const SITES = [
   },
   {
     id: "protege-meu-cerrado",
+    cor: "#1f7a45",
+    iconeReserva: "icones/protege-meu-cerrado.svg",
     nome: "Protege meu Cerrado",
-    icone: "icones/protege-meu-cerrado.svg",
+    icone: "https://www.protegemeucerrado.com.br/apple-touch-icon.png",
     status: "no-ar",
     tipo: "Plataforma ambiental",
     resumo: "Plataforma de relatos ambientais do Cerrado, com área para órgãos de segurança parceiros receberem as denúncias e painel administrativo.",

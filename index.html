@@ -3,42 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LukDev Programas</title>
-  <meta name="description" content="Programas para Windows feitos pelo LukDev: otimização, recuperação de dados, jogos e vídeo.">
+  <title>LukDev · Engenharia de software</title>
+  <meta name="description" content="LukDev, engenheiro de software: aplicativos para Windows, plataformas web e automação.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="#inicio" aria-label="LukDev, início">
-      <span class="marca-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LukDev
-    </a>
-    <nav class="menu">
+    <a class="logo" href="#inicio" aria-label="LukDev, início"><span class="tag">&lt;</span>LukDev<span class="tag">/&gt;</span></a>
+    <span class="topo-meta">PORTFÓLIO / <span id="ano"></span></span>
+    <button class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="menu" id="menu">
       <a href="#programas">Programas</a>
       <a href="#sites">Sites</a>
       <a href="#sobre">Sobre</a>
-      <a href="#tecnologias">Tecnologias</a>
+      <a href="#stack">Stack</a>
+      <a id="menu-github" href="#" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
   <main id="pagina-inicial">
     <section class="faixa hero" id="inicio">
       <div class="conteudo hero-grade">
-        <div class="hero-texto">
-          <p class="ola">LukDev · Engenharia de software</p>
+        <div>
+          <p class="kicker"><span class="verde">ENGENHARIA DE SOFTWARE</span> DESKTOP · WEB · AUTOMAÇÃO</p>
           <h1>Do desktop à nuvem, software que resolve.</h1>
           <p class="lead">Desenvolvo aplicativos para Windows, plataformas web e automações que rodam 24 horas. Cuido de cada etapa, da arquitetura ao deploy, e entrego produtos completos, publicados e em uso.</p>
           <div class="acoes">
-            <a class="btn btn-destaque" href="#programas">Conhecer os projetos</a>
-            <a class="btn" id="hero-github" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-verde" href="#programas">Ver projetos</a>
+            <a class="btn" id="hero-github" href="#" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
-          <ul class="pilares">
-            <li>Aplicativos Windows</li>
-            <li>Plataformas web</li>
-            <li>Automação e bots</li>
-          </ul>
         </div>
-        <aside class="painel-producao" aria-label="Projetos em produção">
-          <div class="janela-barra"><span>Em produção</span><span class="janela-botoes"><i></i><i></i><i></i></span></div>
+        <aside class="terminal" aria-label="Projetos em produção">
+          <div class="terminal-barra"><span class="pontos"><i></i><i></i><i></i></span><span>lukdev ~ status</span></div>
+          <p class="terminal-cmd"><span class="verde">$</span> lukdev status --em-producao</p>
           <ul id="em-producao"></ul>
         </aside>
       </div>
@@ -46,54 +48,59 @@
 
     <section class="faixa" id="programas">
       <div class="conteudo">
-        <div class="secao-topo">
-          <h2>Programas</h2>
+        <div class="secao-cabeca">
+          <div>
+            <p class="kicker"><span class="verde">01</span> PROGRAMAS</p>
+            <h2>Aplicativos para Windows.</h2>
+          </div>
           <div class="filtros">
             <div class="abas" role="tablist">
               <button class="aba ativa" data-filtro="todos">Todos</button>
               <button class="aba" data-filtro="gratis">Grátis</button>
               <button class="aba" data-filtro="assinatura">Assinatura</button>
             </div>
-            <input id="busca" type="search" placeholder="Buscar programa" aria-label="Buscar programa">
+            <input id="busca" type="search" placeholder="Buscar…" aria-label="Buscar programa">
           </div>
         </div>
-        <ul id="lista" class="lista"></ul>
+        <div id="lista" class="lista-projetos"></div>
         <p id="vazio" class="vazio" hidden>Nenhum programa encontrado.</p>
       </div>
     </section>
 
     <section class="faixa" id="sites">
       <div class="conteudo">
-        <div class="secao-topo">
-          <h2>Sites que desenvolvi</h2>
+        <div class="secao-cabeca">
+          <div>
+            <p class="kicker"><span class="verde">02</span> SITES E PLATAFORMAS</p>
+            <h2>Produtos web no ar.</h2>
+          </div>
         </div>
-        <div id="lista-sites" class="grade-sites"></div>
+        <div id="lista-sites" class="lista-projetos"></div>
       </div>
     </section>
 
     <section class="faixa" id="sobre">
-      <div class="conteudo">
-        <div class="cartao sobre">
-          <h2>Sobre mim</h2>
+      <div class="conteudo sobre-grade">
+        <p class="kicker"><span class="verde">03</span> SOBRE</p>
+        <div>
+          <p class="destaque-texto">Software é infraestrutura. Precisa funcionar no primeiro dia e continuar funcionando no milésimo.</p>
           <div class="sobre-texto">
-            <p>Sou o LukDev, engenheiro de software. Gosto de transformar problemas do dia a dia em ferramentas simples de usar, rápidas e com visual caprichado.</p>
-            <p>Trabalho do começo ao fim de cada projeto: penso na ideia, desenho a interface, escrevo o código, cuido do servidor e publico. Hoje mantenho programas para Windows, sites de clientes e plataformas próprias que se atualizam o dia todo com robôs rodando sozinhos em servidor.</p>
-            <p>Meu foco é desempenho, interface limpa e automação: se uma tarefa se repete, ela pode virar um programa.</p>
+            <p>A LukDev projeta, desenvolve e opera software para Windows e para a web. Todo projeto segue o mesmo processo: entender o problema, definir a arquitetura, implementar, testar, publicar e manter depois da entrega.</p>
+            <p>Código versionado, deploy automatizado, servidores monitorados e decisões técnicas documentadas. O objetivo não é entregar telas bonitas, é entregar sistemas confiáveis: rápidos, seguros e preparados para crescer.</p>
           </div>
-          <a class="btn" id="sobre-github" href="#" target="_blank" rel="noopener">Ver meus projetos no GitHub</a>
+          <div id="areas" class="grade-areas"></div>
         </div>
-
-        <h3 class="sub">O que eu faço</h3>
-        <div id="areas" class="grade-areas"></div>
       </div>
     </section>
 
-    <section class="faixa" id="tecnologias">
+    <section class="faixa" id="stack">
       <div class="conteudo">
-        <div class="secao-topo">
-          <h2>Ferramentas e tecnologias</h2>
+        <div class="secao-cabeca">
+          <div>
+            <p class="kicker"><span class="verde">04</span> STACK</p>
+            <h2>Ferramentas e tecnologias.</h2>
+          </div>
         </div>
-        <p class="lead-secao">Linguagens, frameworks e serviços que uso no dia a dia para construir, publicar e automatizar os projetos.</p>
         <div id="lista-tec" class="grade-tec"></div>
       </div>
     </section>
@@ -102,7 +109,17 @@
   <main id="pagina-programa" hidden></main>
 
   <footer class="rodape">
-    <small>Feito por LukDev</small>
+    <div class="conteudo rodape-grade">
+      <a class="logo" href="#inicio"><span class="tag">&lt;</span>LukDev<span class="tag">/&gt;</span></a>
+      <nav>
+        <a href="#programas">Programas</a>
+        <a href="#sites">Sites</a>
+        <a href="#sobre">Sobre</a>
+        <a id="rodape-github" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </nav>
+    </div>
+    <small class="assinatura">Feito por LukDev</small>
   </footer>
 
   <script type="module" src="script.js"></script>
