@@ -4,7 +4,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const inicial = (nome) => nome.trim().charAt(0).toUpperCase();
-  // Ícone oficial; se não carregar tenta o reserva (e a pasta public/), por fim mostra a inicial colorida
   const icone = (p) => `<span class="icone${p.icone ? " com-imagem" : ""}" style="--cor:${esc(corDe(p))}" data-inicial="${esc(inicial(p.nome))}">${
     p.icone ? `<img src="${esc(p.icone)}" alt="" loading="lazy" data-reserva="${esc(p.iconeReserva || "")}" onerror="iconeFalhou(this)">` : ""}</span>`;
   window.iconeFalhou = (img) => {
@@ -25,14 +24,12 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   for (const id of ["hero-github", "menu-github", "rodape-github"]) $("#" + id).href = CONTATO.github;
   $("#ano").textContent = new Date().getFullYear();
 
-  // Menu do celular
   $("#menu-botao").addEventListener("click", () => {
     const aberto = $("#menu").classList.toggle("aberto");
     $("#menu-botao").setAttribute("aria-expanded", aberto);
   });
   $("#menu").addEventListener("click", (e) => { if (e.target.closest("a")) $("#menu").classList.remove("aberto"); });
 
-  /* ---------- Programas ---------- */
   function precoTexto(p) {
     if (p.tipo === "gratis") return "Grátis";
     const comPreco = (p.planos || []).filter((x) => /R\$/.test(x.preco));
@@ -93,7 +90,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   );
   $("#busca").addEventListener("input", renderLista);
 
-  /* ---------- Sites ---------- */
   function cartaoSite(s) {
     const noAr = s.status === "no-ar";
     const link = s.url
@@ -116,7 +112,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
   }
   $("#lista-sites").innerHTML = SITES.map(cartaoSite).join("");
 
-  /* ---------- O que eu faço ---------- */
   const SIMBOLOS = {
     janela: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6"/><circle cx="9" cy="6.5" r=".6"/>',
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
@@ -129,13 +124,11 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
       <p>${esc(a.texto)}</p>
     </div>`).join("");
 
-  /* ---------- Stack ---------- */
   $("#lista-tec").innerHTML = TECNOLOGIAS.map((g) => `<div class="grupo-tec">
       <h4>${esc(g.grupo)}</h4>
       <div class="chips">${g.itens.map((i) => `<span>${esc(i)}</span>`).join("")}</div>
     </div>`).join("");
 
-  /* ---------- Página de cada programa (#id) ---------- */
   function paginaPrograma(p) {
     const meta = [["Tipo", tipoTexto(p)], ["Categoria", p.categoria], ["Versão", p.versao], ["Tamanho", p.tamanho], ["Requisitos", p.requisitos]]
       .filter(([, v]) => v)
@@ -196,7 +189,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
     }
   }
 
-  /* ---------- Versão e instalador direto das Releases do GitHub ---------- */
   function escolherInstalador(assets) {
     const ordem = [/setup.*\.exe$/i, /\.exe$/i, /\.msi$/i, /\.zip$/i];
     for (const re of ordem) {
@@ -242,7 +234,6 @@ import { PROGRAMAS, SITES, AREAS, TECNOLOGIAS, CONTATO } from "./programas.js";
     if (!$("#pagina-programa").hidden) rota();
   }
 
-  /* ---------- Fundo interativo: código que aparece onde o mouse passa ---------- */
   function fundoInterativo() {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cv = document.createElement("canvas");

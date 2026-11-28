@@ -1,19 +1,4 @@
-/* =========================================================
-   LISTA DE PROGRAMAS — edite só este arquivo para
-   adicionar, remover ou mudar programas do site.
-
-   cor:    cor do ícone e do brilho da capa
-   tags:   etiquetas curtas que aparecem no cartão
-   icone:  ícone oficial do projeto: um endereço (https://...) ou um arquivo em
-           public/icones (ex.: "icones/driveboy.svg").
-   iconeReserva: arquivo usado se o ícone principal não carregar.
-           Se nenhum carregar, aparece a inicial do nome na cor acima.
-   github: "usuario/repositorio" -> o site busca sozinho a última Release
-           no GitHub: versão atual, tamanho e o link do instalador (.exe)
-   tipo: "gratis"     -> botão "Baixar" baixa direto o instalador da Release;
-                         se a busca falhar, usa o link fixo em `download`.
-   tipo: "assinatura" -> botão "Mais informações" abre o `site` do programa
-   ========================================================= */
+// pra adicionar ou tirar programa do site é só mexer aqui
 export const PROGRAMAS = [
   {
     id: "lukclips",
@@ -47,13 +32,13 @@ export const PROGRAMAS = [
     site: "https://lukclips.pages.dev"
   },
    {
-    id: "lkgestao",              // sem espaços nem acentos; vira o link #meu-programa
+    id: "lkgestao",
     icone: "icones/lkgestao.png",
-    cor: "#f39e01fa",                  // cor do brilho atrás do ícone
+    cor: "#f39e01fa",
     tags: ["Sistema de gestão", "Controle de estoque", "Controle financeiro"],
-    nome: "LKgestão",                  // nome do programa
-    tipo: "assinatura",                  // ou "assinatura"
-    categoria: "Gestão de negócios",              // categoria do programa
+    nome: "LKgestão",
+    tipo: "assinatura",                  // gratis ou assinatura
+    categoria: "Gestão de negócios",
     resumo: "Programa de gestão para empresas, com controle de estoque, financeiro e relatórios.",
     descricao: "Gestão completa para empresas, com controle de estoque, financeiro, vendas e relatórios detalhados.",
     recursos: [
@@ -66,16 +51,16 @@ export const PROGRAMAS = [
     versao: "0.5",
     tamanho: "104 MB",
     download: "",
-    github: "https://github.com/LUKbrDEV/lkgestao"   // repositório com Releases: versão e download saem daqui
+    github: "https://github.com/LUKbrDEV/lkgestao"
   },
     {
-    id: "Orbita",              // sem espaços nem acentos; vira o link #meu-programa
+    id: "Orbita",
     icone: "icones/orbita.png",
-    cor: "#7e550a7a",                  // cor do brilho atrás do ícone
+    cor: "#7e550a7a",
     tags: ["Otimização", "Limpeza e Fluidez"],
-    nome: "Órbita",                  // nome do programa
-    tipo: "gratis",                  // ou "assinatura"
-    categoria: "Otimização",              // categoria do programa
+    nome: "Órbita",
+    tipo: "gratis",                  // gratis ou assinatura
+    categoria: "Otimização",
     resumo: "Programa de otimização e limpeza em nível profundo do Windows, com interface moderna e intuitiva.",
     descricao: "Texto mais completo que aparece na página do programa.",
     recursos: [
@@ -88,7 +73,7 @@ export const PROGRAMAS = [
     versao: "1.0",
     tamanho: "104 MB",
     download: "https://github.com/LUKbrDEV/Orbita/releases/download/V1.1.0/Orbita-Portatil-1.1.0.exe",
-    github: "https://github.com/LUKbrDEV/Orbita"   // repositório com Releases: versão e download saem daqui
+    github: "https://github.com/LUKbrDEV/Orbita"
   },
   {
     id: "driveboy",
@@ -162,10 +147,6 @@ export const PROGRAMAS = [
   }
 ];
 
-/* =========================================================
-   SITES QUE VOCÊ DESENVOLVEU — aparecem na seção "Sites"
-   status: "no-ar" ou "desenvolvimento" (em desenvolvimento com url mostra "Ver prévia")
-   ========================================================= */
 export const SITES = [
   {
     id: "mukiofertas",
@@ -216,9 +197,6 @@ export const SITES = [
   }
 ];
 
-/* =========================================================
-   O QUE VOCÊ FAZ — aparece na seção "Sobre"
-   ========================================================= */
 export const AREAS = [
   {
     icone: "janela",
@@ -242,9 +220,6 @@ export const AREAS = [
   }
 ];
 
-/* =========================================================
-   FERRAMENTAS E TECNOLOGIAS — aparecem na seção "Tecnologias"
-   ========================================================= */
 export const TECNOLOGIAS = [
   { grupo: "Linguagens", itens: ["JavaScript", "TypeScript", "C#", "Python", "SQL"] },
   { grupo: "Front-end e desktop", itens: ["React", "Next.js", "HTML5", "CSS3", "Vite", "WPF"] },
@@ -254,7 +229,6 @@ export const TECNOLOGIAS = [
   { grupo: "Ferramentas", itens: ["Git", "GitHub", "VS Code", "Visual Studio", "Postman", "npm"] }
 ];
 
-/* Seus links de contato */
 export const CONTATO = {
   github: "https://github.com/LUKbrDEV"
 };
